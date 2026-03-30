@@ -1,0 +1,329 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #525659; /* PDF viewer typical background */
+    color: #111;
+    line-height: 1.35;
+    font-size: 11px;
+}
+
+a {
+    color: #111;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #555;
+}
+
+/* Container */
+.resume-container {
+    max-width: 850px;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 30px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.header-left h1 {
+    font-size: 40px;
+    font-weight: normal;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+.header-left h2 {
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.header-right {
+    text-align: right;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.header-right p {
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.header-right i {
+    width: 14px;
+    text-align: center;
+    margin-right: 6px;
+    font-size: 12px;
+    color: #222;
+}
+
+/* Links Bar */
+.links-bar {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 6px 0;
+    margin-bottom: 20px;
+}
+
+.link-item {
+    flex: 1;
+    text-align: center;
+    border-right: 1.5px solid #000;
+    font-size: 12.5px;
+}
+
+.link-item:last-child {
+    border-right: none;
+}
+
+.link-item i {
+    margin-right: 4px;
+    font-size: 13px;
+}
+
+.link-item a {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Main Layout Grid */
+.main-content {
+    display: flex;
+    gap: 20px;
+}
+
+.left-column {
+    width: 50%;
+    border-right: 1.5px solid #000;
+    padding-right: 18px;
+}
+
+.right-column {
+    width: 50%;
+}
+
+/* Section Headings */
+h3 {
+    font-weight: normal;
+    border-bottom: 1px solid #111;
+    margin-bottom: 12px;
+    padding-bottom: 3px;
+    color: #222;
+}
+
+.left-column h3 {
+    text-transform: uppercase;
+    font-size: 19px;
+    letter-spacing: 1.5px;
+    border-bottom: 1.5px solid #888; /* Simulate thin double line or slightly lighter line in left column */
+    position: relative;
+}
+
+.left-column h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: #888;
+}
+
+.right-column h3.right-col-heading {
+    font-size: 21px;
+    text-transform: none;
+    letter-spacing: 0.5px;
+    border-bottom: 1.5px solid #999;
+}
+
+section {
+    margin-bottom: 18px;
+}
+
+/* Lists and Bullets */
+ul {
+    padding-left: 14px;
+    list-style-type: disc;
+}
+
+li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.num-list {
+    padding-left: 18px;
+}
+
+.num-list li {
+    margin-bottom: 4px;
+}
+
+.two-col-list {
+    display: flex;
+    justify-content: space-between;
+}
+
+.list-col {
+    width: 48%;
+}
+
+/* Left Column Specifics */
+.skills ul {
+    list-style-type: disc;
+}
+
+.skills li strong {
+    font-weight: bold;
+}
+
+/* Hackathon */
+.hackathon-item {
+    margin-bottom: 12px;
+}
+
+.hackathon-item h4 {
+    font-size: 11.5px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.hackathon-sub {
+    font-size: 9.5px;
+    color: #222;
+    margin-bottom: 4px;
+}
+
+.hackathon-desc {
+    font-size: 10.5px;
+    margin-bottom: 4px;
+}
+
+.hackathon-item ul {
+    font-size: 10.5px;
+    margin-bottom: 4px;
+}
+
+.hackathon-links {
+    font-size: 10.5px;
+}
+
+.hackathon-links a {
+    margin-right: 12px;
+}
+
+/* Education */
+.edu-item {
+    margin-bottom: 10px;
+}
+
+.edu-item h4 {
+    font-size: 11.5px;
+    font-weight: normal;
+}
+
+.edu-item p {
+    font-size: 11px;
+}
+
+.edu-item .duration {
+    font-size: 10.5px;
+    color: #444;
+}
+
+/* Language */
+.language p {
+    font-size: 11.5px;
+    padding-left: 2px;
+}
+
+/* Right Column Specifics */
+.project-item {
+    margin-bottom: 16px;
+}
+
+.project-item h4 {
+    font-size: 13.5px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.project-item ul {
+    padding-left: 16px;
+}
+
+.project-item li {
+    margin-bottom: 6px;
+}
+
+li.links-row {
+    list-style-type: none; /* Hide bullet for Links row */
+    margin-left: -16px; /* Offset bullet padding */
+}
+
+li.links-row a {
+    font-weight: normal;
+}
+
+/* Frontend Grid */
+.frontend-projects h4 {
+    font-size: 13.5px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.frontend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style-type: disc;
+    padding-left: 18px;
+    column-gap: 10px;
+    row-gap: 4px;
+}
+
+.frontend-grid li {
+    margin-bottom: 2px;
+}
+
+/* Responsive (Mobile View) */
+@media screen and (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    .left-column {
+        width: 100%;
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 2px solid #000;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    .right-column {
+        width: 100%;
+    }
+    .links-bar {
+        flex-wrap: wrap;
+    }
+    .link-item {
+        flex: 1 1 50%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+}
