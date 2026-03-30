@@ -7,10 +7,10 @@
 
 body {
     font-family: 'Times New Roman', Times, serif;
-    background-color: #525659; /* PDF viewer typical background */
+    background-color: #525659;
     color: #111;
-    line-height: 1.35;
-    font-size: 11px;
+    line-height: 1.4;
+    font-size: 11.5px;
 }
 
 a {
@@ -29,6 +29,9 @@ a:hover {
     background-color: #fff;
     padding: 30px 40px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    min-height: 1050px;
 }
 
 /* Header */
@@ -36,11 +39,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .header-left h1 {
-    font-size: 40px;
+    font-size: 42px;
     font-weight: normal;
     margin-bottom: 2px;
     letter-spacing: 0.5px;
@@ -72,14 +75,36 @@ header {
     color: #222;
 }
 
+.download-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background-color: #333;
+    color: #fff !important;
+    text-decoration: none !important;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 11px;
+    transition: background-color 0.3s;
+}
+
+.download-btn i {
+    color: #fff;
+    margin-right: 4px;
+}
+
+.download-btn:hover {
+    background-color: #555;
+}
+
 /* Links Bar */
 .links-bar {
     display: flex;
     justify-content: space-between;
     border-top: 2px solid #000;
     border-bottom: 2px solid #000;
-    padding: 6px 0;
-    margin-bottom: 20px;
+    padding: 8px 0;
+    margin-bottom: 16px;
 }
 
 .link-item {
@@ -107,6 +132,7 @@ header {
 .main-content {
     display: flex;
     gap: 20px;
+    flex-grow: 1; /* Allow column border to stretch full height */
 }
 
 .left-column {
@@ -123,7 +149,7 @@ header {
 h3 {
     font-weight: normal;
     border-bottom: 1px solid #111;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     padding-bottom: 3px;
     color: #222;
 }
@@ -132,7 +158,7 @@ h3 {
     text-transform: uppercase;
     font-size: 19px;
     letter-spacing: 1.5px;
-    border-bottom: 1.5px solid #888; /* Simulate thin double line or slightly lighter line in left column */
+    border-bottom: 1.5px solid #888;
     position: relative;
 }
 
@@ -154,7 +180,7 @@ h3 {
 }
 
 section {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 /* Lists and Bullets */
@@ -164,7 +190,7 @@ ul {
 }
 
 li {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     line-height: 1.4;
 }
 
@@ -196,33 +222,33 @@ li {
 
 /* Hackathon */
 .hackathon-item {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .hackathon-item h4 {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: bold;
     margin-bottom: 2px;
 }
 
 .hackathon-sub {
-    font-size: 9.5px;
+    font-size: 10.5px;
     color: #222;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .hackathon-desc {
-    font-size: 10.5px;
+    font-size: 11px;
     margin-bottom: 4px;
 }
 
 .hackathon-item ul {
-    font-size: 10.5px;
-    margin-bottom: 4px;
+    font-size: 11px;
+    margin-bottom: 5px;
 }
 
 .hackathon-links {
-    font-size: 10.5px;
+    font-size: 11px;
 }
 
 .hackathon-links a {
@@ -235,32 +261,32 @@ li {
 }
 
 .edu-item h4 {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: normal;
 }
 
 .edu-item p {
-    font-size: 11px;
+    font-size: 11.5px;
 }
 
 .edu-item .duration {
-    font-size: 10.5px;
+    font-size: 11px;
     color: #444;
 }
 
 /* Language */
 .language p {
-    font-size: 11.5px;
+    font-size: 12px;
     padding-left: 2px;
 }
 
 /* Right Column Specifics */
 .project-item {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .project-item h4 {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: bold;
     margin-bottom: 6px;
 }
@@ -274,8 +300,8 @@ li {
 }
 
 li.links-row {
-    list-style-type: none; /* Hide bullet for Links row */
-    margin-left: -16px; /* Offset bullet padding */
+    list-style-type: none;
+    margin-left: -16px;
 }
 
 li.links-row a {
@@ -284,7 +310,7 @@ li.links-row a {
 
 /* Frontend Grid */
 .frontend-projects h4 {
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: bold;
     margin-bottom: 8px;
 }
@@ -299,7 +325,32 @@ li.links-row a {
 }
 
 .frontend-grid li {
-    margin-bottom: 2px;
+    margin-bottom: 3px;
+}
+
+/* Print Styles */
+@media print {
+    @page { 
+        margin: 0;
+        size: A4;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #fff;
+    }
+    .resume-container {
+        margin: 0;
+        padding: 16mm 20mm; 
+        box-shadow: none;
+        max-width: 100%;
+        width: 100%;
+        height: 296.5mm; /* Restricts rendered content cleanly to A4, stretches layouts */
+        box-sizing: border-box;
+    }
+    .download-btn {
+        display: none !important;
+    }
 }
 
 /* Responsive (Mobile View) */
