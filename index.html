@@ -22,7 +22,7 @@
                 <p><i class="fas fa-phone"></i> 9265787558</p>
                 <p><i class="fas fa-envelope"></i> maharshi.j.patel.cg@gmail.com</p>
                 <p><i class="fas fa-map-marker-alt" style="margin-left: 2px;"></i> Gandhinagar</p>
-                <a href="Maharshi_Patel_Resume.pdf" download class="download-btn" title="Download as PDF"><i class="fas fa-download"></i> Download Resume</a>
+                <button onclick="downloadResume()" class="download-btn" id="downloadBtn" title="Download as PDF"><i class="fas fa-download"></i> Download Resume</button>
             </div>
         </header>
 
@@ -39,7 +39,7 @@
                 <i class="fab fa-youtube"></i> <a href="https://www.youtube.com/@MaharshiPatel-t6n">Youtube</a>
             </div>
             <div class="link-item">
-                <i class="fas fa-globe"></i> <a href="">Portfolio</a>
+                <i class="fas fa-globe"></i> <a href="https://mp-portfolio-5579.onrender.com/">Portfolio</a>
             </div>
             <div class="link-item">
                 <i class="fas fa-code"></i> <a href="https://leetcode.com/u/MaharshiPatel24/">Leetcode</a>
@@ -120,15 +120,16 @@
                                 href="https://iisc-hack.vercel.app/">CropPilot</a>
                         </div>
                     </div>
+                </section>
 
-                    <!-- EDUCATION SECTION -->
-                    <section class="education">
-                        <h3>EDUCATION</h3>
-                        <div class="edu-item">
-                            <h4>Swaminarayan University, kalol , Ahmedabad</h4>
-                            <p>Bachelor of technology</p>
-                            <p class="duration">2025 - 2029</p>
-                        </div>
+                <!-- EDUCATION SECTION -->
+                <section class="education">
+                    <h3>EDUCATION</h3>
+                    <div class="edu-item">
+                        <h4>Swaminarayan University, kalol , Ahmedabad</h4>
+                        <p>Bachelor of technology</p>
+                        <p class="duration">2025 - 2029</p>
+                    </div>
                         <div class="edu-item">
                             <h4>Shree Ram Vidhyalaya, Palanpur</h4>
                             <p>Higher Secondary Education</p>
@@ -175,7 +176,7 @@
                     <div class="project-item">
                         <h4>CropPilot</h4>
                         <ul>
-                            <li><strong>Overview:</strong>ropPilot is an AI-powered agriculture platform developed to
+                            <li><strong>Overview:</strong> CropPilot is an AI-powered agriculture platform developed to
                                 assist farmers, researchers, and agricultural professionals in making data-driven
                                 farming decisions using Artificial Intelligence , and Data Analytics.
 
@@ -229,12 +230,12 @@
                     <div class="frontend-projects">
                         <h4>Frontend & UI/UX Projects</h4>
                         <ul class="frontend-grid">
-                            <li><a href="https://samsung-projects.netlify.app/">Samsung Clone</a></li>
-                            <li><a href="https://bewkoof-clone-project.netlify.app/">Bewkoof Clone</a></li>
-                            <li><a href="https://peak-design-clone.netlify.app/">Peakdesign Clone</a></li>
-                            <li><a href="https://cred-patel.netlify.app/">Cred Clone</a></li>
-                            <li><a href="https://vechain-clone.netlify.app/">Vechain Clone</a></li>
-                            <li><a href="https://xai-clone.netlify.app/">Xai Clone</a></li>
+                            <li><a href="https://clone-projects-seven.vercel.app/">Samsung Clone</a></li>
+                            <li><a href="https://bewkoof-clone-inky.vercel.app/">Bewkoof Clone</a></li>
+                            <li><a href="https://peakdesign-clone-srcd.vercel.app/">Peakdesign Clone</a></li>
+                            <li><a href="https://cred-clone-flame-nine.vercel.app/">Cred Clone</a></li>
+                            <li><a href="https://vechain-clone.vercel.app/">Vechain Clone</a></li>
+                            <li><a href="https://clone-projects-cpfz.vercel.app/">Xai Clone</a></li>
                             <!-- <li><a href="#">CodingGita</a></li>
                             <li><a href="#">Instagram</a></li>
                             <li><a href="#">Government Guidelines</a></li>
@@ -281,6 +282,27 @@
             </div>
         </div>
     </div>
+    <!-- html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        function downloadResume() {
+            const btn = document.getElementById('downloadBtn');
+            btn.style.display = 'none';
+
+            const element = document.querySelector('.resume-container');
+            const opt = {
+                margin:       0,
+                filename:     'Maharshi_Patel_Resume.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.style.display = 'inline-block';
+            });
+        }
+    </script>
 </body>
 
 </html>
