@@ -349,6 +349,8 @@ li.links-row a {
         max-width: 100%;
         width: 100%;
         height: 296.5mm; /* Restricts rendered content cleanly to A4, stretches layouts */
+        max-height: 296.5mm;
+        overflow: hidden;
         box-sizing: border-box;
     }
     .download-btn {
